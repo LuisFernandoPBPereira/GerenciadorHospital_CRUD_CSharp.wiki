@@ -2,11 +2,16 @@
 
 <ul>
      <li>Nome</li>
-     <li>Nome</li>
-     <li>Nome</li>
-     <li>Nome</li>
-     <li>Nome</li>
-     <li>Nome</li>
-     <li>Nome</li>
-
+     <li>CPF</li>
+     <li>Senha</li>
+     <li>Endereço</li>
+     <li>Data de Nascimento</li>
+     <li>Se o paciente tem convênio (campo TemConvenio - booleano)</li>
+     <li>ID do Convênio (pode ser nulo)</li>
+     <li>ID do Medicamento (pode ser nulo)</li>
+     <li>ID do Exame (pode ser nulo)</li>
+     <li>Documento do paciente</li>
+     <li>Carteira do convênio (pode ser nulo)</li>
 </ul>
+
+<p>Ao cadastrar um paciente, o usuário paciente é gerado automaticamente, seu Username é seu CPF</p>
