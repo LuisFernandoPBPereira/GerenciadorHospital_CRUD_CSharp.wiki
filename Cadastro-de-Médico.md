@@ -10,4 +10,6 @@
      <li>Especialização</li>
 </ul>
 
-<p>Ao cadastrar um médico, o usuário do tipo médico é gerado automaticamente, seu Username é seu CRM</p>
+
+> [!IMPORTANT]
+> Ao cadastrar um médico, o usuário do tipo médico é gerado automaticamente, seu Username é seu CRM
