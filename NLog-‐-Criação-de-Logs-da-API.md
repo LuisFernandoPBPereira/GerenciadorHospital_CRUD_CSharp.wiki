@@ -74,7 +74,10 @@
 </nlog>
 ```
 
-<p>Este arquivo contém minhas configurações, fique à vontade para mudar.</p>
+> [!NOTE]
+> Este arquivo contém minhas configurações, fique à vontade para mudar.
+
+<p></p>
 
 <li>Adicionar o seguinte código na Program.cs:</li>
 <br/>
