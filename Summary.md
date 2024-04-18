@@ -4,7 +4,7 @@
 	<li>Primeiro devemos configurar nosso projeto para usá-lo. Abrimos o xml do projeto (está com o nome do projeto) e inserimos esse bloco de código abaixo:</li>
 </ul>
 
-```
+```xml
 <GenerateDocumentationFile>true</GenerateDocumentationFile>
 <NoWarn>$(NoWarn);1591</NoWarn>
 ```
@@ -13,7 +13,7 @@
 	<li>Logo após, configuramos a documentação do Swagger na Program.cs;</li>
 </ul>
 
-```
+```C#
 builder.Services.AddSwaggerGen(c =>
 {   
     c.SwaggerDoc("v1", new OpenApiInfo
@@ -30,7 +30,7 @@ builder.Services.AddSwaggerGen(c =>
 	<li>Agora podemos usar em nossos endpoints!</li>
 </ul>
 
-```
+```xml
 /// <summary>
 /// Cadastrar um Paciente
 /// </summary>
