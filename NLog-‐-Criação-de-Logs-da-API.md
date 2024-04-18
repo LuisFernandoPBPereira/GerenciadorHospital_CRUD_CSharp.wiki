@@ -12,7 +12,7 @@
      <li>Primeiramente devemos instalar a biblioteca com o NuGet Package Manager ("NLog.Web.AspNetCore" e "NLog")</li>
      <li>Criar um arquivo "nlog.config" e inserir o seguinte código:</li>
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <nlog xmlns="http://www.nlog-project.org/schemas/NLog.xsd"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -82,7 +82,7 @@
 <li>Adicionar o seguinte código na Program.cs:</li>
 <br/>
 
-```
+```C#
 using NLog;
 using NLog.Web;
 
