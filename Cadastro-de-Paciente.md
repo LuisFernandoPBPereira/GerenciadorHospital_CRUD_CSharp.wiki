@@ -14,4 +14,5 @@
      <li>Carteira do convênio (pode ser nulo)</li>
 </ul>
 
-<p>Ao cadastrar um paciente, o usuário paciente é gerado automaticamente, seu Username é seu CPF</p>
+> [!IMPORTANT]
+> Ao cadastrar um paciente, o usuário paciente é gerado automaticamente, seu Username é seu CPF.
