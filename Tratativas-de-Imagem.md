@@ -5,7 +5,7 @@
 </ul>
 <br/>
 
-```
+```C#
 [HttpGet("MostrarDoc/{id}")]
 public async Task<ActionResult<List<PacienteModel>>> BuscarDocPorId(int id)
 {
@@ -28,7 +28,7 @@ public async Task<ActionResult<List<PacienteModel>>> BuscarDocPorId(int id)
 	<li>O exemplo abaixo mostra outro endpoint para retornar a imagem da carteira do convênio:</li>
 </ul>
 
-```
+```C#
 [HttpGet("MostrarDocConvenio/{id}")]
 public async Task<ActionResult<List<PacienteModel>>> BuscarDocConvenioPorId(int id)
 {
@@ -74,7 +74,7 @@ public async Task<ActionResult<List<PacienteModel>>> BuscarDocConvenioPorId(int 
 	<li>A seguir, a inserção:</li>
 </ul>
 
-```
+```C#
  //Lemos os arquivos que supostamente devem ser imagens
  var arquivoDocConvenio = requestDto.DocConvenio.OpenReadStream();
  var arquivoDoc = requestDto.Doc.OpenReadStream();
@@ -89,7 +89,7 @@ public async Task<ActionResult<List<PacienteModel>>> BuscarDocConvenioPorId(int 
 	<li>Agora o retorno:</li>
 </ul>
 
-```
+```C#
 PacienteModel paciente = await _pacienteRepositorio.BuscarDocPorId(id);
 
 var caminho = paciente.ImgDocumento;
