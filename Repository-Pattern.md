@@ -111,7 +111,7 @@ public async Task<PacienteModel> AdicionarPaciente(PacienteModel pacienteModel)
 ```
 
 > [!TIP]
-> Use Sevices para desacoplar a regra de negócio da Controller, aumenta a organização de código.
+> Use Services para desacoplar a regra de negócio da Controller, aumenta a organização de código.
 
 <br/>
 
