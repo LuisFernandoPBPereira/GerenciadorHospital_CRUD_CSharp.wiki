@@ -4,7 +4,7 @@
 
 <h3>Paciente</h3>
 
-```
+```C#
 public int Id { get; set; }
 public string Nome { get; set; }
 public string Cpf { get; set; }
@@ -25,7 +25,7 @@ public virtual ConvenioModel? Convenio {  get; set; }
 
 <h3>Médico</h3>
 
-```
+```C#
 public int Id { get; set; }
 public string Nome { get; set; }
 public string Cpf { get; set; }
@@ -40,7 +40,7 @@ public string Especializacao { get; set; }
 
 <h3>Convênios</h3>
 
-```
+```C#
 public int Id { get; set; }
 public string Nome { get; set; }
 public float Preco { get; set; }
@@ -50,7 +50,7 @@ public float Preco { get; set; }
 
 <h3>Tipos Exames</h3>
 
-```
+```C#
 public int Id { get; set; }
 public string Nome { get; set; }
 public int? PacienteId { get; set; }
@@ -63,8 +63,7 @@ public virtual MedicoModel? Medico { get; set; }
 
 <h3>Registro Consultas</h3>
 
-```
-REGISTRO CONSULTAS
+```C#
  public int Id { get; set; }
  public DateTime DataConsulta {  get; set; }
  public decimal? Valor { get; set; }
@@ -84,7 +83,7 @@ REGISTRO CONSULTAS
 
 <h3>Laudos</h3>
 
-```
+```C#
 public int Id { get; set; }
 public string Descricao { get; set; }
 public int? PacienteId { get; set; }
@@ -100,7 +99,7 @@ public virtual MedicamentoPacienteModel? Medicamento { get; set; }
 
 <h3>Medicamentos do Paciente</h3>
 
-```
+```C#
 public int Id { get; set; }
 public string Nome { get; set; }
 public string Composicao { get; set; }
@@ -112,8 +111,7 @@ public DateTime DataValidade { get; set; }
 
 <h3>Usuário</h3>
 
-```
-USUÁRIO
+```C#
 public int Id { get; set; }
 public string? Nome { get; set; }
 public string? Cpf { get; set; }
