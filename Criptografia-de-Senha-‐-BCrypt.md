@@ -35,6 +35,14 @@ public class BCryptPasswordHasher<TUser> : PasswordHasher<TUser> where TUser : c
 
 <br/>
 
+<h3>Adicionando escopo na Program.cs</h3>
+
+```C#
+builder.Services.AddScoped<IPasswordHasher<UsuarioModel>, BCryptPasswordHasher<UsuarioModel>>();
+```
+
+<br/>
+
 <h3>Fazendo instância do objeto BCrypt</h3>
 
 ```C#
