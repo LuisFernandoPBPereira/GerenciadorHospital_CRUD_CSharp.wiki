@@ -6,66 +6,30 @@
 <br/>
 
 ```C#
-[HttpGet("MostrarDoc/{id}")]
-public async Task<ActionResult<List<PacienteModel>>> BuscarDocPorId(int id)
+public FileContentResult BuscarImagem(string caminho)
 {
-    PacienteModel paciente = await _pacienteRepositorio.BuscarDocPorId(id);
+    if (caminho != null)
+    {
+        if ((_pacienteModel.TemConvenio && _pacienteModel.ImgCarteiraDoConvenio == null) || _pacienteModel.ImgDocumento == null)
+            throw new Exception("Não foi possível carregar a imagem");
+
+        Byte[] b = System.IO.File.ReadAllBytes($"{caminho}");
+
+        if (_pacienteModel.ImgDocumento.Contains(".jpg"))
+            return File(b, "image/jpg");
+        if (_pacienteModel.ImgDocumento.Contains(".jpeg"))
+            return File(b, "image/jpeg");
     
-    var caminho = paciente.ImgDocumento;
-    Byte[] b = System.IO.File.ReadAllBytes($"{caminho}");
-
-    if (paciente.ImgDocumento.Contains(".png"))
         return File(b, "image/png");
-    if (paciente.ImgDocumento.Contains(".jpg"))
-        return File(b, "image/jpg");
-    if (paciente.ImgDocumento.Contains(".jpeg"))
-        return File(b, "image/jpeg");
+    }
+    else
+    {
+        throw new Exception("Não foi possível carregar a imagem");
+    }
 
-    return BadRequest("Não foi possível buscar a imagem");
 }
 ```
-<ul>
-	<li>O exemplo abaixo mostra outro endpoint para retornar a imagem da carteira do convênio:</li>
-</ul>
 
-```C#
-[HttpGet("MostrarDocConvenio/{id}")]
-public async Task<ActionResult<List<PacienteModel>>> BuscarDocConvenioPorId(int id)
-{
-    //Capturamos o paciente pelo ID
-    PacienteModel paciente = await _pacienteRepositorio.BuscarDocConvenioPorId(id);
-
-    //Se o paciente não tiver uma imagem salva, retorna uma BadRequest
-    if (paciente.ImgCarteiraDoConvenio == null)
-    {
-        return BadRequest("Este paciente não possui foto da carteira do convênio");
-    }
-    //Caso o paciente não tenha convênio, retorna outra BadRequest
-    else if (paciente.TemConvenio == false)
-    {
-        return BadRequest("Este paciente não possui convênio");
-
-    }
-
-    var caminho = paciente.ImgCarteiraDoConvenio;
-
-    if(caminho is null)
-    {
-        return BadRequest("Este paciente não possui carteira do convênio");
-    }
-
-    Byte[] b = System.IO.File.ReadAllBytes($"{caminho}");
-
-    if (paciente.ImgDocumento.Contains(".png"))
-        return File(b, "image/png");
-    if (paciente.ImgDocumento.Contains(".jpg"))
-        return File(b, "image/jpg");
-    if (paciente.ImgDocumento.Contains(".jpeg"))
-        return File(b, "image/jpeg");
-
-    return BadRequest("Não foi possível buscar a imagem");
-}
-```
 <br/>
 
 <h2>Verificações e Tratativas de Imagem</h2>
@@ -75,32 +39,45 @@ public async Task<ActionResult<List<PacienteModel>>> BuscarDocConvenioPorId(int 
 </ul>
 
 ```C#
- //Lemos os arquivos que supostamente devem ser imagens
- var arquivoDocConvenio = requestDto.DocConvenio.OpenReadStream();
- var arquivoDoc = requestDto.Doc.OpenReadStream();
- var isValidDocConvenio = FileTypeValidator.IsImage(arquivoDocConvenio);
- var isValidDoc = FileTypeValidator.IsImage(arquivoDoc);
- 
- //Verificamos se os documentos são válidos, verificando se são imagens ou não
- if(isValidDoc == false || isValidDocConvenio == false)
-     return BadRequest("O arquivo carregado não é uma imagem");
-```
-<ul>
-	<li>Agora o retorno:</li>
-</ul>
+ public bool ValidacaoImagem()
+{
+    if(_pacienteModel.TemConvenio && _documentoImagem.DocConvenio != null)
+    {
+        var arquivoDocConvenio = _documentoImagem.DocConvenio.OpenReadStream();
+        var isValidDocConvenio = FileTypeValidator.IsImage(arquivoDocConvenio);
+            
+        if (isValidDocConvenio == false) return false;
+            
+        if (_documentoImagem.DocConvenio == null || _documentoImagem.DocConvenio.Length == 0)
+            return false;
 
-```C#
-PacienteModel paciente = await _pacienteRepositorio.BuscarDocPorId(id);
+        Guid guidDocConvenio = Guid.NewGuid();
 
-var caminho = paciente.ImgDocumento;
-Byte[] b = System.IO.File.ReadAllBytes($"{caminho}");
+        var caminhoConvenio = Path.Combine("Imagens/", $"{guidDocConvenio.ToString().Substring(0, 8)}-{_documentoImagem.DocConvenio.FileName}");
+        _pacienteModel.ImgCarteiraDoConvenio = caminhoConvenio;
 
-if (paciente.ImgDocumento.Contains(".png"))
-    return File(b, "image/png");
-if (paciente.ImgDocumento.Contains(".jpg"))
-    return File(b, "image/jpg");
-if (paciente.ImgDocumento.Contains(".jpeg"))
-    return File(b, "image/jpeg");
+        using (var stream = new FileStream(caminhoConvenio, FileMode.Create))
+            _documentoImagem.DocConvenio.CopyToAsync(stream);
+    }
 
-return BadRequest("Não foi possível buscar a imagem");
+    if (_documentoImagem.Doc == null || _documentoImagem.Doc.Length == 0 || 
+       (_pacienteModel.ConvenioId != null && _pacienteModel.TemConvenio == false))
+        return false;
+        
+    var arquivoDoc = _documentoImagem.Doc.OpenReadStream();
+    var isValidDoc = FileTypeValidator.IsImage(arquivoDoc);
+
+    if(isValidDoc == false) return false;
+
+    Guid guidDoc = Guid.NewGuid();
+
+    var caminhoDoc = Path.Combine("Imagens/", $"{guidDoc.ToString().Substring(0, 8)}-{_documentoImagem.Doc.FileName}");
+
+    using (var stream = new FileStream(caminhoDoc, FileMode.Create))
+        _documentoImagem.Doc.CopyToAsync(stream);
+
+    _pacienteModel.ImgDocumento = caminhoDoc;
+
+    return true;
+}
 ```
