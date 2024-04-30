@@ -6,10 +6,10 @@
 
 ```C#
 public int Id { get; set; }
-public string Nome { get; set; }
-public string Cpf { get; set; }
-public string Senha { get; set; }
-public string Endereco { get; set; }
+public string Nome { get; set; } = string.Empty;
+public string Cpf { get; set; } = string.Empty;
+public string Senha { get; set; } = string.Empty;
+public string Endereco { get; set; } = string.Empty;
 public DateTime DataNasc { get; set; }
 public bool TemConvenio { get; set; }
 public string? ImgCarteiraDoConvenio { get; set; }
@@ -27,13 +27,16 @@ public virtual ConvenioModel? Convenio {  get; set; }
 
 ```C#
 public int Id { get; set; }
-public string Nome { get; set; }
-public string Cpf { get; set; }
-public string Senha { get; set; }
-public string Endereco { get; set; }
+public string Nome { get; set; } = string.Empty;
+public string Cpf { get; set; } = string.Empty;
+[NotMapped]
+public IFormFile? Doc { get; set; }
+public string? CaminhoDoc { get; set; }
+public string Senha { get; set; } = string.Empty;
+public string Endereco { get; set; } = string.Empty;
 public DateTime DataNasc { get; set; }
-public string Crm { get; set; }
-public string Especializacao { get; set; }
+public string Crm { get; set; } = string.Empty;
+public string Especializacao { get; set; } = string.Empty;
 ```
 
 <br/>
@@ -42,7 +45,7 @@ public string Especializacao { get; set; }
 
 ```C#
 public int Id { get; set; }
-public string Nome { get; set; }
+public string Nome { get; set; } = string.Empty;
 public float Preco { get; set; }
 ```
 
@@ -52,7 +55,7 @@ public float Preco { get; set; }
 
 ```C#
 public int Id { get; set; }
-public string Nome { get; set; }
+public string Nome { get; set; } = string.Empty;
 public int? PacienteId { get; set; }
 public int? MedicoId { get; set; }
 public virtual PacienteModel? Paciente { get; set; }
@@ -64,19 +67,19 @@ public virtual MedicoModel? Medico { get; set; }
 <h3>Registro Consultas</h3>
 
 ```C#
- public int Id { get; set; }
- public DateTime DataConsulta {  get; set; }
- public decimal? Valor { get; set; }
- public DateTime? DataRetorno { get; set; }
- public StatusConsulta? EstadoConsulta { get; set; }
- public int PacienteId { get; set; }
- public int? MedicoId { get; set; }
- public int? LaudoId { get; set; }
- public int? ExameId { get; set; }
- public virtual PacienteModel? Paciente { get; set; }
- public virtual MedicoModel? Medico { get; set; }
- public virtual LaudoModel? Laudo { get; set; }
- public virtual TipoExameModel? Exame { get; set; }
+public int Id { get; set; }
+public DateTime DataConsulta {  get; set; }
+public decimal? Valor { get; set; }
+public DateTime? DataRetorno { get; set; }
+public StatusConsulta? EstadoConsulta { get; set; }
+public bool Retorno { get; set; }
+public int PacienteId { get; set; }
+public int? MedicoId { get; set; }
+public int? ExameId { get; set; }
+public virtual PacienteModel? Paciente { get; set; }
+public virtual MedicoModel? Medico { get; set; }
+public virtual ICollection<LaudoModel>? Laudo { get; set; }
+public virtual TipoExameModel? Exame { get; set; }
 ```
 
 <br/>
@@ -85,10 +88,15 @@ public virtual MedicoModel? Medico { get; set; }
 
 ```C#
 public int Id { get; set; }
-public string Descricao { get; set; }
+public string Descricao { get; set; } = string.Empty;
+public DateTime? DataCriacao { get; set; }
+[NotMapped]
+public IFormFile? ImagemLaudo { get; set; }
+public string? CaminhoImagemLaudo { get; set; }
 public int? PacienteId { get; set; }
 public int? MedicoId { get; set; }
 public int? MedicamentoId { get; set; }
+public int? RegistroConsultaModelId { get; set; }
 public virtual PacienteModel? Paciente { get; set; }
 public virtual MedicoModel? Medico { get; set; }
 public virtual MedicamentoPacienteModel? Medicamento { get; set; }
@@ -101,8 +109,8 @@ public virtual MedicamentoPacienteModel? Medicamento { get; set; }
 
 ```C#
 public int Id { get; set; }
-public string Nome { get; set; }
-public string Composicao { get; set; }
+public string Nome { get; set; } = string.Empty;
+public string Composicao { get; set; } = string.Empty;
 public DateTime DataFabricacao { get; set; }
 public DateTime DataValidade { get; set; }
 ```
