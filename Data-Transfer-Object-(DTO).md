@@ -90,3 +90,29 @@ public class PacienteResponseDto
     }
 }
 ```
+
+<br>
+
+<h4>DTO da Response de Médico</h4>
+
+```C#
+public class MedicoResponseDto
+{
+    public int Id { get; set; }
+    public string Nome { get; set; } = string.Empty;
+    public string Crm { get; set; } = string.Empty;
+    public string Especializacao { get; set; } = string.Empty;
+
+    public MedicoResponseDto(MedicoModel medicoModel)
+    {
+        Id = medicoModel.Id;
+        Nome = medicoModel.Nome;
+        Crm = medicoModel.Crm;
+        Especializacao = medicoModel.Especializacao;
+    }
+}
+```
+
+> [!NOTE]
+> Sendo assim, fica simples de perceber a necessidade de usar um DTO, tornando suas requests e responses mais organizadas e limpas, sem informações
+> desnecessárias de acordo com o contexto
