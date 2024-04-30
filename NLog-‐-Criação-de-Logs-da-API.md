@@ -95,3 +95,25 @@ builder.Host.UseNLog();
 
 <li>Agora, para usá-lo, devemos apenas injetarmos o ILogger<NomeDaController> nos construtores desejados.</li>
 </ul>
+
+<br>
+
+<h2>Resultado dos Logs no Arquivo Gerado:</h2>
+
+```
+2024-04-30 15:00:56.7665		| INFO  |		S_Consulta: Busca de consulta com ID: 26 realizada.
+2024-04-30 15:01:05.3296		| INFO  |		S_Convenio: Os valores foram atribuídos no construtor da Service
+2024-04-30 15:01:05.3296		| INFO  |		S_Convenio: Os valores foram atribuídos no construtor da Controller
+2024-04-30 15:01:05.3618		| INFO  |		S_Convenio: Busca de todos os convênios realizada.
+2024-04-30 15:01:19.5482		| INFO  |		S_Laudo: Os valores foram atribuídos no construtor da Service
+2024-04-30 15:01:19.5782		| INFO  |		S_Laudo: Busca do documento do convênio com ID: 20, foi realizada.
+2024-04-30 15:04:31.1869		| INFO  |		S_Consulta: Os valores foram atribuídos no construtor da Service.
+2024-04-30 15:04:31.1869		| INFO  |		S_Consulta: Os valores foram atribuídos no construtor da Controller.
+2024-04-30 15:04:31.4993		| INFO  |		S_Consulta: Busca de todas as consultas realizada.
+```
+
+> [!IMPORTANT]
+> O resultado dos logs são personalizáveis, os resultados citados acima foram personalizados com tabulação e mensagens de erro personalizadas
+
+> [!TIP]
+> Você pode personalizar suas mensagens no arquivo criado anteriormente "nlog.config"
