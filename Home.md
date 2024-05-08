@@ -12,7 +12,7 @@
 	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/Login-de-Usu%C3%A1rio">Login de Usuário</a></li>
 	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/NLog-%E2%80%90-Cria%C3%A7%C3%A3o-de-Logs-da-API">NLog - Criação de Logs da API</a></li>
 	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/Repository-Pattern">Repository Pattern</a></li>
-	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/Servi%C3%A7o-de-Autentica%C3%A7%C3%A3o">Serviço dew Autenticação</a></li>
+	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/Servi%C3%A7o-de-Autentica%C3%A7%C3%A3o">Serviço de Autenticação</a></li>
 	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/Strings-de-Conex%C3%A3o">Strings de Conexão</a></li>
 	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/Summary">Summary</a></li>
 	<li><a href="https://github.com/LuisFernandoPBPereira/GerenciadorHospital_CRUD_CSharp/wiki/Tratativas-de-Imagem">Tratativas de Imagem</a></li>
